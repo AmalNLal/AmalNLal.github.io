@@ -181,22 +181,26 @@
   .card .big{ font-family: "Instrument Serif", serif; font-size: clamp(64px, 7vw, 104px); line-height: 1; margin: 4px 0 18px; letter-spacing: -0.02em; }
   .card p{ color: var(--ink-soft); font-size: 14.5px; margin: 0 0 10px; }
   .cards2{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-  /* Hackathon cards: column widths follow each photo's aspect ratio (4:3 and ~1.85:1) so both photos are the same height, uncropped */
-  .cards2.hack{ grid-template-columns: 1.333fr 1.847fr; }
-  /* On short desktop screens, narrow the pair so the photos (and the section) fit the viewport height */
-  @media (min-width: 901px){ .cards2.hack{ max-width: calc((100vh - 520px) * 3.18 + 24px); } }
+  /* Hackathon cards on desktop: one card per row, photo on the left at full card height (uncropped),
+     text on the right. Photo height follows screen height so both rows fit in one view, and the
+     text column takes whatever width is left, so the section fills the page on wide screens. */
+  @media (min-width: 901px){
+    .cards2.hack{ grid-template-columns: 1fr; gap: 20px; --ph: clamp(190px, calc((100vh - 280px) / 2), 330px); }
+    .hack .card{ display: grid; grid-template-columns: auto 1fr; align-items: center; padding: 0; }
+    .hack .card .photo{ height: var(--ph); width: auto; max-width: 56vw; margin: 0; border-bottom: 0; border-right: 1px solid var(--ink); }
+    .hack .card-body{ padding: 20px 36px; }
+    .hack .card-body .stamp{ margin-top: 10px; }
+    /* Zig-zag: second card puts its photo on the right */
+    .hack .card:nth-child(2){ grid-template-columns: 1fr auto; }
+    .hack .card:nth-child(2) .photo{ order: 2; border-right: 0; border-left: 1px solid var(--ink); }
+  }
   @media (min-width: 901px) and (max-height: 820px){
     .slide{ padding-top: calc(var(--bar-h) + 18px); padding-bottom: 24px; }
-    #hackathons h2{ margin-bottom: 0; }
-    #hackathons .cards2{ margin-top: 18px !important; }
-    #hackathons .card{ padding: 20px 22px; }
-    #hackathons .card .photo{ width: calc(100% + 44px); margin: -20px -22px 16px; }
-    #hackathons .card .stamp{ margin-top: 8px; }
-    .cards2.hack{ max-width: calc((100vh - 470px) * 3.18 + 24px); }
+    #hackathons h2{ margin-bottom: 0; font-size: clamp(30px, 3.4vw, 46px); }
+    #hackathons .cards2{ margin-top: 16px !important; }
     #hackathons .kicker:first-child{ margin-bottom: 8px; }
-    #hackathons h2{ font-size: clamp(30px, 3.4vw, 46px); }
   }
-  @media (max-width: 900px){ .cards2, .cards2.hack{ grid-template-columns: 1fr; } }
+  @media (max-width: 900px){ .cards2{ grid-template-columns: 1fr; } }
   .card.pink{ background: var(--paper-pink); }
   .card.green{ background: var(--paper-green); }
 
@@ -367,23 +371,27 @@
       <div class="cards2 hack" style="margin-top: 32px;">
         <div class="card pink">
           <img class="photo" src="assets/devfest-winners.jpg" alt="Amal and teammates holding winners' certificates and a Google Developer Group banner at DevFest Paderborn Vibathon" />
-          <div class="kicker">Winner · GDG DevFest Paderborn Vibathon 2025</div>
-          <h3>CallTheDoc</h3>
-          <ul class="dash">
-            <li><strong>AI voice agent</strong> (Gemini, Twilio) that finds doctors and books appointments</li>
-            <li>Calendar webhooks and SMS confirmations</li>
-          </ul>
-          <div class="stamp">1st of 10 teams</div>
+          <div class="card-body">
+            <div class="kicker">Winner · GDG DevFest Paderborn Vibathon 2025</div>
+            <h3>CallTheDoc</h3>
+            <ul class="dash">
+              <li><strong>AI voice agent</strong> (Gemini, Twilio) that finds doctors and books appointments</li>
+              <li>Calendar webhooks and SMS confirmations</li>
+            </ul>
+            <div class="stamp">1st of 10 teams</div>
+          </div>
         </div>
         <div class="card green">
           <img class="photo" src="assets/makeathon-winners.jpg" alt="The winning Digital Data Vault team on stage at the XCHANGE4INDUSTRY Makeathon with the €3,000 prize cheque" />
-          <div class="kicker">Winner · XCHANGE4INDUSTRY Hackathon 2025</div>
-          <h3>Digital Data Vault</h3>
-          <ul class="dash">
-            <li><strong>Client-supplier platform</strong> for Werkzeugbau Berger GmbH, with shipment tracking</li>
-            <li>Proposed sensors in molds for real-time condition monitoring</li>
-          </ul>
-          <div class="stamp">€3,000 · 1st of 13 teams</div>
+          <div class="card-body">
+            <div class="kicker">Winner · XCHANGE4INDUSTRY Hackathon 2025</div>
+            <h3>Digital Data Vault</h3>
+            <ul class="dash">
+              <li><strong>Client-supplier platform</strong> for Werkzeugbau Berger GmbH, with shipment tracking</li>
+              <li>Proposed sensors in molds for real-time condition monitoring</li>
+            </ul>
+            <div class="stamp">€3,000 · 1st of 13 teams</div>
+          </div>
         </div>
       </div>
     </div>
