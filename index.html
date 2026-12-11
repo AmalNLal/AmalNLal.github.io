@@ -81,7 +81,7 @@
     min-height: 100vh; min-height: 100svh;
     scroll-snap-align: start;
     display: flex; align-items: center;
-    padding: calc(var(--bar-h) + 40px) 72px 56px;
+    padding: calc(var(--bar-h) + 28px) 72px 36px;
     position: relative;
   }
   .slide.white{ background: var(--paper-white); }
@@ -114,7 +114,9 @@
   p.body{ color: var(--ink-soft); font-size: 15px; max-width: 520px; margin: 0 0 16px; text-wrap: pretty; }
 
   ul.dash{ margin: 6px 0 22px; padding: 0; list-style: none; }
-  ul.dash li{ position: relative; padding-left: 22px; margin-bottom: 9px; color: var(--ink-soft); font-size: 15px; max-width: 560px; text-wrap: pretty; }
+  ul.dash:last-child{ margin-bottom: 0; }
+  .card ul.dash{ margin-bottom: 4px; }
+  ul.dash li{ position: relative; padding-left: 22px; margin-bottom: 7px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; max-width: 560px; text-wrap: pretty; }
   ul.dash li::before{ content: ""; position: absolute; left: 0; top: 11px; width: 12px; height: 1px; background: var(--ink); }
   ul.dash strong{ color: var(--ink); font-weight: 600; }
 
@@ -174,7 +176,7 @@
     display: inline-block; margin-top: 16px; font-family: "JetBrains Mono", monospace;
     font-size: 10px; letter-spacing: .1em; padding: 4px 8px; background: var(--ink); color: var(--paper-white);
   }
-  .card .photo{ display: block; width: calc(100% + 56px); margin: -28px -28px 22px; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 48%; border-bottom: 1px solid var(--ink); }
+  .card .photo{ display: block; width: calc(100% + 56px); margin: -28px -28px 22px; aspect-ratio: 2.3 / 1; object-fit: cover; object-position: 50% 48%; border-bottom: 1px solid var(--ink); }
   .card .big{ font-family: "Instrument Serif", serif; font-size: clamp(64px, 7vw, 104px); line-height: 1; margin: 4px 0 18px; letter-spacing: -0.02em; }
   .card p{ color: var(--ink-soft); font-size: 14.5px; margin: 0 0 10px; }
   .cards2{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
@@ -273,16 +275,14 @@
         <h2>Airport automation, from <em>sensors to services</em>.</h2>
         <p class="role">Computer Vision &amp; Software Engineering Research Assistant</p>
         <ul class="dash">
-          <li>Led architecture and integration for <strong>two teams of 5 and 3 engineers</strong> on a passenger boarding bridge and a robotic baggage handling system.</li>
-          <li>Designed <strong>25 event-driven microservices</strong> with Kafka, Redis and FastAPI, cutting processing time by 75% (60 s to 15 s).</li>
-          <li>Reduced aircraft door localisation error by <strong>91.7%</strong> with camera and LiDAR fusion. The boarding bridge system was <strong>deployed at an airport</strong>.</li>
-          <li>Built a YOLO and SAM baggage pipeline with <strong>98% detection accuracy</strong>, and cut dimension measurement error by 90% (10 cm to 1 cm) with 3D point clouds.</li>
-          <li>Designed Cassandra and PostgreSQL schemas for storage and retrieval.</li>
+          <li>Led <strong>system architecture and integration for two teams of 5 and 3 engineers</strong>, developing automated passenger boarding bridge and robotic baggage handling systems.</li>
+          <li>Designed <strong>25 event-driven microservices</strong> using Kafka, Redis and FastAPI, reducing processing time by <strong>75% (60s to 15s)</strong> through parallel processing and asynchronous communication.</li>
+          <li>Designed <strong>Cassandra and PostgreSQL database schemas</strong> for data storage and retrieval.</li>
+          <li>Reduced <strong>aircraft door localization error by 91.7% (60 cm to 5 cm)</strong> using camera and LiDAR fusion, enabling automated alignment of the passenger boarding bridge with the aircraft door.</li>
+          <li>Integrated a passenger boarding bridge automation system that was <strong>successfully deployed at an airport</strong>.</li>
+          <li>Developed an <strong>automated baggage detection, segmentation and matching pipeline</strong> using YOLO and SAM for robotic pickup, achieving <strong>98% detection accuracy</strong>.</li>
+          <li>Reduced <strong>baggage dimension measurement error by 90% (10 cm to 1 cm)</strong> using 3D point cloud processing, tested across 100 bags.</li>
         </ul>
-        <div class="tags">
-          <span class="tag solid">Computer Vision</span><span class="tag">LiDAR</span><span class="tag">YOLO · SAM</span>
-          <span class="tag">Kafka</span><span class="tag">FastAPI</span><span class="tag">Redis</span><span class="tag">Cassandra</span>
-        </div>
       </div>
     </div>
   </section>
@@ -295,10 +295,11 @@
         <h2>Multilingual search with <em>LLMs and RAG</em>.</h2>
         <p class="role">Generative AI &amp; NLP Research Assistant</p>
         <ul class="dash">
-          <li>Co-developed <strong>CLASS MATE</strong>, a multilingual semantic search system for material science built with Springer Nature.</li>
-          <li>Implemented <strong>hybrid search</strong> combining vector embeddings and BM25.</li>
-          <li>Fine-tuned <strong>Mistral, Llama 2 and Llama 3 with QLoRA</strong> for question answering, and worked with BERT masked language modelling.</li>
-          <li>Built and evaluated multilingual RAG pipelines, and LLM-powered query autocompletion in the backend.</li>
+          <li>Co-developed <strong>CLASS MATE</strong>, a multilingual semantic search system for material science in collaboration with Springer Nature, presented at ESWC 2024.</li>
+          <li><strong>Implemented hybrid search using vector embeddings and BM25</strong> to support semantic and keyword-based retrieval.</li>
+          <li><strong>Fine-tuned Mistral, Llama 2 and Llama 3 using QLoRA</strong> for question-answering tasks and worked with BERT using masked language modeling.</li>
+          <li>Developed and evaluated <strong>multilingual RAG pipelines</strong> for question answering.</li>
+          <li>Implemented <strong>LLM-powered query autocompletion</strong> in the CLASS MATE backend.</li>
         </ul>
         <div class="tags">
           <span class="tag solid">RAG</span><span class="tag solid">LLM Fine-Tuning</span><span class="tag">QLoRA</span><span class="tag">BERT</span><span class="tag">BM25</span>
@@ -324,9 +325,9 @@
           <h3>Adversarial Attacks on Knowledge Graph Embedding Explainers</h3>
           <div class="big">7,500+</div>
           <ul class="dash">
-            <li>Developed <strong>8 adversarial attack strategies</strong> to test how robust knowledge graph model explanations are.</li>
-            <li>Ran experiments across <strong>3 models and 3 benchmark datasets</strong>, about 1,500 GPU-hours.</li>
-            <li>Studied how small graph changes shift explanations while prediction rankings stay high.</li>
+            <li>Developed <strong>8 adversarial attack strategies</strong> to evaluate the robustness of knowledge graph model explanations.</li>
+            <li>Conducted <strong>7,500+ experiments across 3 models and 3 benchmark datasets</strong>, using approximately 1,500 GPU-hours.</li>
+            <li>Investigated how small changes to knowledge graphs affect model explanations while retaining high prediction rankings.</li>
           </ul>
         </div>
         <div class="card green">
@@ -334,9 +335,8 @@
           <h3>Automated Requirements Generation</h3>
           <div class="big">−30%</div>
           <ul class="dash">
-            <li>Built a <strong>GPT-4 RAG pipeline</strong> for automated software requirements extraction.</li>
-            <li>Cut token costs by 30% through context filtering and retrieval optimisation.</li>
-            <li>Built a Streamlit prototype and a React frontend.</li>
+            <li>Developed a <strong>GPT-4 RAG pipeline</strong> for automated software requirements extraction, <strong>reducing token costs by 30%</strong> through context filtering and retrieval optimization.</li>
+            <li>Developed a <strong>Streamlit prototype and React frontend</strong>.</li>
           </ul>
         </div>
       </div>
@@ -353,15 +353,20 @@
           <img class="photo" src="assets/devfest-winners.jpg" alt="Amal and teammates holding winners' certificates and a Google Developer Group banner at DevFest Paderborn Vibathon" style="object-position: 50% 30%;" />
           <div class="kicker">Winner · GDG DevFest Paderborn Vibathon 2025</div>
           <h3>CallTheDoc</h3>
-          <p>An AI voice agent built with Gemini and Twilio for doctor search and automated appointment booking, with calendar webhooks and SMS confirmations.</p>
+          <ul class="dash">
+            <li>Developed an <strong>AI voice agent using Gemini and Twilio</strong> for doctor search and automated appointment booking.</li>
+            <li>Integrated <strong>calendar webhooks and SMS confirmations</strong>.</li>
+          </ul>
           <div class="stamp">1st of 10 teams</div>
         </div>
         <div class="card green">
           <img class="photo" src="assets/makeathon-winners.jpg" alt="The winning Digital Data Vault team on stage at the XCHANGE4INDUSTRY Makeathon with the €3,000 prize cheque" style="object-position: 50% 72%;" />
           <div class="kicker">Winner · XCHANGE4INDUSTRY Hackathon 2025</div>
           <h3>Digital Data Vault</h3>
-          <p>A client-supplier communication platform for Werkzeugbau Berger GmbH with user accounts and shipment tracking.</p>
-          <p>Also proposed embedded sensors in industrial molds for real-time condition monitoring.</p>
+          <ul class="dash">
+            <li>Designed and developed a <strong>client-supplier communication platform</strong> for Werkzeugbau Berger GmbH with user accounts and shipment tracking.</li>
+            <li>Proposed <strong>embedded sensors in industrial molds</strong> for real-time condition monitoring.</li>
+          </ul>
           <div class="stamp">€3,000 · 1st of 13 teams</div>
         </div>
       </div>
