@@ -20,8 +20,9 @@
   }
   *{ box-sizing: border-box; }
   html{ scroll-behavior: smooth; }
+  /* Gentle snapping: settles on a section when you stop near it, never fights the scroll wheel or trackpad */
   @media (min-width: 900px) and (min-height: 620px){
-    html{ scroll-snap-type: y mandatory; }
+    html{ scroll-snap-type: y proximity; }
   }
   @media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } }
   body{
@@ -139,6 +140,9 @@
   .scroll-hint span{ display: block; width: 1px; height: 34px; background: var(--ink); animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
   @keyframes drip{ 0%{ transform: scaleY(0); } 50%{ transform: scaleY(1); } 100%{ transform: scaleY(1); opacity: 0; } }
   @media (prefers-reduced-motion: reduce){ .scroll-hint span{ animation: none; } }
+  /* Keep room under the intro content so the Scroll hint never sits on the email row */
+  #intro{ padding-bottom: 120px; }
+  @media (max-height: 640px){ .scroll-hint{ display: none; } #intro{ padding-bottom: 36px; } }
 
   /* ---------- Numbers ---------- */
   .stats{ display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); margin-top: 40px; }
@@ -161,15 +165,11 @@
     font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px;
   }
 
-  /* Team photo on top, LiDAR output staggered below it: no overlap, so nobody in the photo is covered */
-  .stack{ display: grid; gap: 16px; }
-  .stack > .visual:first-child{ width: 88%; }
+  /* Team photo on top, LiDAR output below, same width. The width is capped by screen height
+     (the two photos together are ~1.19× as tall as wide) so both always fit in one screen. */
+  .stack{ display: grid; gap: 14px; width: min(100%, calc((100vh - 180px) / 1.19)); justify-self: center; }
   .stack > .visual:first-child figcaption{ top: 0; bottom: auto; }
-  .stack .inset{ justify-self: end; width: 54%; box-shadow: -10px 10px 0 var(--paper-pink); }
-  @media (max-width: 900px){
-    .stack > .visual:first-child{ width: 100%; }
-    .stack .inset{ width: 70%; }
-  }
+  @media (max-width: 900px){ .stack{ width: 100%; } }
 
   /* ---------- Cards ---------- */
   .card{ border: 1px solid var(--ink); background: var(--paper-white); padding: 28px; }
@@ -193,6 +193,8 @@
     #hackathons .card .photo{ width: calc(100% + 44px); margin: -20px -22px 16px; }
     #hackathons .card .stamp{ margin-top: 8px; }
     .cards2.hack{ max-width: calc((100vh - 470px) * 3.18 + 24px); }
+    #hackathons .kicker:first-child{ margin-bottom: 8px; }
+    #hackathons h2{ font-size: clamp(30px, 3.4vw, 46px); }
   }
   @media (max-width: 900px){ .cards2, .cards2.hack{ grid-template-columns: 1fr; } }
   .card.pink{ background: var(--paper-pink); }
