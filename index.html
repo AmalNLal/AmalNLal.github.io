@@ -161,13 +161,14 @@
     font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px;
   }
 
-  .stack{ position: relative; padding: 0 0 18% 0; }
-  .stack > .visual:first-child{ width: 92%; }
+  /* Team photo on top, LiDAR output staggered below it: no overlap, so nobody in the photo is covered */
+  .stack{ display: grid; gap: 16px; }
+  .stack > .visual:first-child{ width: 88%; }
   .stack > .visual:first-child figcaption{ top: 0; bottom: auto; }
-  .stack .inset{ position: absolute; right: 0; bottom: 0; width: 50%; box-shadow: -10px 10px 0 var(--paper-pink); }
+  .stack .inset{ justify-self: end; width: 54%; box-shadow: -10px 10px 0 var(--paper-pink); }
   @media (max-width: 900px){
-    .stack{ padding: 0; }
-    .stack .inset{ position: static; width: 70%; margin: -48px 0 0 auto; }
+    .stack > .visual:first-child{ width: 100%; }
+    .stack .inset{ width: 70%; }
   }
 
   /* ---------- Cards ---------- */
