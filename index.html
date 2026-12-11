@@ -176,11 +176,24 @@
     display: inline-block; margin-top: 16px; font-family: "JetBrains Mono", monospace;
     font-size: 10px; letter-spacing: .1em; padding: 4px 8px; background: var(--ink); color: var(--paper-white);
   }
-  .card .photo{ display: block; width: calc(100% + 56px); margin: -28px -28px 22px; aspect-ratio: 2.3 / 1; object-fit: cover; object-position: 50% 48%; border-bottom: 1px solid var(--ink); }
+  .card .photo{ display: block; width: calc(100% + 56px); margin: -28px -28px 22px; height: auto; border-bottom: 1px solid var(--ink); }
   .card .big{ font-family: "Instrument Serif", serif; font-size: clamp(64px, 7vw, 104px); line-height: 1; margin: 4px 0 18px; letter-spacing: -0.02em; }
   .card p{ color: var(--ink-soft); font-size: 14.5px; margin: 0 0 10px; }
   .cards2{ display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
-  @media (max-width: 900px){ .cards2{ grid-template-columns: 1fr; } }
+  /* Hackathon cards: column widths follow each photo's aspect ratio (4:3 and ~1.85:1) so both photos are the same height, uncropped */
+  .cards2.hack{ grid-template-columns: 1.333fr 1.847fr; }
+  /* On short desktop screens, narrow the pair so the photos (and the section) fit the viewport height */
+  @media (min-width: 901px){ .cards2.hack{ max-width: calc((100vh - 520px) * 3.18 + 24px); } }
+  @media (min-width: 901px) and (max-height: 820px){
+    .slide{ padding-top: calc(var(--bar-h) + 18px); padding-bottom: 24px; }
+    #hackathons h2{ margin-bottom: 0; }
+    #hackathons .cards2{ margin-top: 18px !important; }
+    #hackathons .card{ padding: 20px 22px; }
+    #hackathons .card .photo{ width: calc(100% + 44px); margin: -20px -22px 16px; }
+    #hackathons .card .stamp{ margin-top: 8px; }
+    .cards2.hack{ max-width: calc((100vh - 470px) * 3.18 + 24px); }
+  }
+  @media (max-width: 900px){ .cards2, .cards2.hack{ grid-template-columns: 1fr; } }
   .card.pink{ background: var(--paper-pink); }
   .card.green{ background: var(--paper-green); }
 
@@ -348,9 +361,9 @@
     <div class="inner">
       <div class="kicker">Hackathons · 2025</div>
       <h2>Two hackathons, <em>two first places</em>.</h2>
-      <div class="cards2" style="margin-top: 32px;">
+      <div class="cards2 hack" style="margin-top: 32px;">
         <div class="card pink">
-          <img class="photo" src="assets/devfest-winners.jpg" alt="Amal and teammates holding winners' certificates and a Google Developer Group banner at DevFest Paderborn Vibathon" style="object-position: 50% 30%;" />
+          <img class="photo" src="assets/devfest-winners.jpg" alt="Amal and teammates holding winners' certificates and a Google Developer Group banner at DevFest Paderborn Vibathon" />
           <div class="kicker">Winner · GDG DevFest Paderborn Vibathon 2025</div>
           <h3>CallTheDoc</h3>
           <ul class="dash">
@@ -360,7 +373,7 @@
           <div class="stamp">1st of 10 teams</div>
         </div>
         <div class="card green">
-          <img class="photo" src="assets/makeathon-winners.jpg" alt="The winning Digital Data Vault team on stage at the XCHANGE4INDUSTRY Makeathon with the €3,000 prize cheque" style="object-position: 50% 72%;" />
+          <img class="photo" src="assets/makeathon-winners.jpg" alt="The winning Digital Data Vault team on stage at the XCHANGE4INDUSTRY Makeathon with the €3,000 prize cheque" />
           <div class="kicker">Winner · XCHANGE4INDUSTRY Hackathon 2025</div>
           <h3>Digital Data Vault</h3>
           <ul class="dash">
