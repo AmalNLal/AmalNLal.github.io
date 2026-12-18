@@ -143,6 +143,12 @@
   /* Keep room under the intro content so the Scroll hint never sits on the email row */
   #intro{ padding-bottom: 120px; }
   @media (max-height: 640px){ .scroll-hint{ display: none; } #intro{ padding-bottom: 36px; } }
+  /* Intro sits on the right side on wider screens; phones keep it left-aligned for readability */
+  @media (min-width: 761px){
+    #intro .inner{ text-align: right; }
+    #intro .lede{ margin-left: auto; }
+    #intro .meta{ justify-content: flex-end; }
+  }
 
   /* ---------- Numbers ---------- */
   .stats{ display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); margin-top: 40px; }
